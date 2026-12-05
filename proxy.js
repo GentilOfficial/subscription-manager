@@ -55,8 +55,13 @@ export async function proxy(request) {
   )
 
   const {
-    data: { session },
-  } = await supabase.auth.getSession()
+    data: { user },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error) {
+    console.error('Failed to validate Supabase user:', error.message)
+  }
 
   const url = request.nextUrl.clone()
   
@@ -74,12 +79,12 @@ export async function proxy(request) {
     publicPrefixes.some(prefix => url.pathname.startsWith(prefix)) ||
     url.pathname.includes('.');
 
-  if (!session && !isPublicPage) {
+  if (!user && !isPublicPage) {
     url.pathname = '/login'
     return NextResponse.redirect(url)
   }
 
-  if (session && (url.pathname === '/login' || url.pathname === '/signup' || url.pathname === '/')) {
+  if (user && (url.pathname === '/login' || url.pathname === '/signup' || url.pathname === '/')) {
      url.pathname = '/dashboard'
      return NextResponse.redirect(url)
   }

@@ -74,6 +74,7 @@ RETURNS TABLE (
 ) 
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = ''
 AS $$
 DECLARE
   target_user_id UUID;
@@ -81,7 +82,7 @@ DECLARE
 BEGIN
   -- Validate token
   SELECT user_id INTO target_user_id
-  FROM user_ics_tokens
+  FROM public.user_ics_tokens
   WHERE token = feed_token;
 
   IF target_user_id IS NULL THEN
@@ -90,13 +91,13 @@ BEGIN
 
   -- Get user currency
   SELECT p.currency INTO user_currency
-  FROM profiles p
+  FROM public.profiles p
   WHERE p.id = target_user_id;
 
   -- Return matching active records
   RETURN QUERY
   SELECT s.id, s.name, s.price, s.interval, s.category, s."renewalDate", COALESCE(user_currency, 'EUR')
-  FROM subscriptions s
+  FROM public.subscriptions s
   WHERE s.user_id = target_user_id
     AND s.status = 'Active';
 END;
