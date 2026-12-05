@@ -1,20 +1,18 @@
-import dedent from 'dedent';
-import site from './site';
+import dedent from 'dedent'
+import site from './site'
 
 export const currencies = [
   { code: 'EUR', symbol: '€', label: 'EUR (€)' },
   { code: 'USD', symbol: '$', label: 'USD ($)' },
-];
+]
 
 export const landing = {
-  badge: `${site.name} ${site.version}`,
   headingLine1: 'Own your',
   headingHighlight: 'Capital.',
-  subtitle:
-    'Track your monthly expenses, manage active services, and take back control of your recurring bills.',
+  subtitle: 'Track your monthly expenses, manage active services, and take back control of your recurring bills.',
   ctaPrimary: 'Get Started',
   ctaSecondary: 'Sign In',
-};
+}
 
 export const login = {
   brand: site.name,
@@ -29,7 +27,7 @@ export const login = {
   defaultError: 'The credentials provided are incorrect. Please try again.',
   noAccount: "Don't have an account?",
   signUpLink: 'Create one',
-};
+}
 
 export const signup = {
   brand: site.name,
@@ -37,7 +35,7 @@ export const signup = {
   disabledSubtitle: 'Registration is currently managed via direct invites.',
   contactMessage: `If you were expecting an invite or wish to request access, please contact us at ${site.contactEmail}`,
   backToLogin: 'Back to Login',
-};
+}
 
 export const navbar = {
   logoLabel: site.name,
@@ -48,16 +46,15 @@ export const navbar = {
   },
   logout: 'Logout',
   loading: 'Loading…',
-};
-
+}
 
 export const overview = {
-  greeting: "Hello, ",
+  greeting: 'Hello, ',
   greetingName: (name) => name,
   subtitle: (monthYear) => `Your subscription pulse for ${monthYear}.`,
   syncError: 'Sync Error',
   retrySync: 'Retry Sync',
-};
+}
 
 export const blocks = {
   jumbo: {
@@ -83,7 +80,7 @@ export const blocks = {
     title: 'Recent Activity',
     empty: 'No recent activity.',
   },
-};
+}
 
 export const subscriptions = {
   heading: 'Your Subscriptions',
@@ -96,7 +93,7 @@ export const subscriptions = {
   emptyCta: 'Initiate Block',
   categories: ['Entertainment', 'Music', 'Software', 'Shopping', 'Developer', 'Productivity', 'Other'],
   filterAll: 'All',
-};
+}
 
 export const modal = {
   createTitle: 'Add Subscription',
@@ -134,7 +131,7 @@ export const modal = {
     noStatus: 'Please select a status.',
     noColor: 'Please select a brand color.',
   },
-};
+}
 
 export const csvImport = {
   title: 'Import CSV',
@@ -149,12 +146,12 @@ export const csvImport = {
   importButton: 'Import',
   successMessage: (count) => `Successfully imported ${count} subscriptions!`,
   errorMessage: 'Failed to parse the CSV file. Please ensure it follows the required format.',
-};
+}
 
 export const theme = {
   toggleLabel: 'Toggle Theme',
   switchMode: (mode) => `Switch to ${mode} mode`,
-};
+}
 
 export const notifications = {
   success: {
@@ -172,21 +169,21 @@ export const notifications = {
     export: 'Failed to export data.',
     generic: 'Something went wrong. Please try again.',
   },
-};
+}
 
 export const common = {
   errors: {
     domainRequired: 'Domain required',
   },
-};
+}
 
 export const notFound = {
   title: '404 - Page Not Found',
   heading: '404',
   subtitle: 'This page does not exist.',
-  description: "The address might be incorrect, or the page has been moved or deleted.",
+  description: 'The address might be incorrect, or the page has been moved or deleted.',
   backHome: 'Back to Home',
-};
+}
 
 export const settings = {
   heading: 'Settings',
@@ -208,7 +205,7 @@ export const settings = {
   calendarFeed: {
     title: 'Calendar Feed (ICS)',
     description: 'Sync your active subscriptions with Apple Calendar, Google Calendar, or Outlook.',
-    emptyToken: 'You haven\'t configured a calendar feed yet.',
+    emptyToken: "You haven't configured a calendar feed yet.",
     generateBtn: 'Generate Feed',
     revokeBtn: 'Revoke Access',
     revokeConfirm: 'Are you sure you want to revoke this feed? Your calendar will stop syncing.',
@@ -218,8 +215,8 @@ export const settings = {
       title: 'Revoke Access',
       heading: 'Are you sure?',
       cancelBtn: 'Cancel',
-      confirmBtn: 'Yes, Revoke'
-    }
+      confirmBtn: 'Yes, Revoke',
+    },
   },
   changePassword: {
     title: 'Account Security',
@@ -238,10 +235,10 @@ export const settings = {
       uppercase: 'At least 1 uppercase letter',
       lowercase: 'At least 1 lowercase letter',
       number: 'At least 1 number',
-      special: 'At least 1 special character'
-    }
-  }
-};
+      special: 'At least 1 special character',
+    },
+  },
+}
 
 export const calendarSync = {
   button: 'Add to Calendar',
@@ -258,13 +255,13 @@ export const calendarSync = {
   instructions: {
     apple: 'Apple Calendar: File > New Calendar Subscription',
     google: 'Google Calendar: Add calendar > From URL',
-  }
-};
+  },
+}
 
 export const footer = {
   privacyPolicy: 'Privacy Policy',
   cookiePolicy: 'Cookie Policy',
-};
+}
 
 export const privacyPolicy = {
   title: 'Privacy Policy',
@@ -272,7 +269,7 @@ export const privacyPolicy = {
   sections: [
     {
       heading: '1. Data Controller',
-      content: `This application is operated by ${site.ownerName}. As the sole Data Controller, I am responsible for your personal data and its lawful processing under the EU General Data Protection Regulation (GDPR – Regulation 2016/679). You can contact me at [${site.contactEmail}](mailto:${site.contactEmail}).`
+      content: `This application is operated by ${site.ownerName}. As the sole Data Controller, I am responsible for your personal data and its lawful processing under the EU General Data Protection Regulation (GDPR – Regulation 2016/679). You can contact me at [${site.contactEmail}](mailto:${site.contactEmail}).`,
     },
     {
       heading: '2. Information I Collect',
@@ -284,7 +281,7 @@ export const privacyPolicy = {
         - The **subscription data** you voluntarily input (such as service names, pricing, billing cycles, and categories)
 
         I do not collect any sensitive personal data.
-      `
+      `,
     },
     {
       heading: '3. Legal Basis for Processing',
@@ -293,7 +290,7 @@ export const privacyPolicy = {
 
         - **(a) Performance of a contract** – processing your email and account data is necessary to provide the service you signed up for.
         - **(b) Legitimate interest** – storing your session securely to prevent unauthorized access to your account.
-      `
+      `,
     },
     {
       heading: '4. How I Use Your Information',
@@ -306,7 +303,7 @@ export const privacyPolicy = {
         - Display your personal dashboard
 
         I do not use your data for marketing, advertising, or automated profiling of any kind.
-      `
+      `,
     },
     {
       heading: '5. Data Retention',
@@ -315,7 +312,7 @@ export const privacyPolicy = {
 
         - If you **delete your account**, all associated personal data is permanently removed within **30 days**.
         - **Session cookies** are cleared when you log out or when your browser session ends.
-      `
+      `,
     },
     {
       heading: '6. Data Storage, Security and International Transfers',
@@ -326,14 +323,14 @@ export const privacyPolicy = {
         - Supabase infrastructure complies with **SOC 2 Type II** standards
 
         For more details, see [Supabase's privacy policy](https://supabase.com/privacy).
-      `
+      `,
     },
     {
       heading: '7. Third-Party Sharing',
       content: dedent`
         I do not sell, trade, or otherwise transfer your personal data to third parties for commercial purposes.
         **Supabase** is the only external party that processes your data, strictly as a data processor acting on my behalf. There are no third-party advertising trackers, marketing tools, or social media pixels integrated into this application.
-      `
+      `,
     },
     {
       heading: '8. Calendar Synchronization API',
@@ -343,7 +340,7 @@ export const privacyPolicy = {
         > This endpoint *does not require authentication* - anyone in possession of the exact URL can access the feed. Keep your feed link private.
 
         You can **revoke it at any time** from the Settings page, which will immediately invalidate the previous URL.
-      `
+      `,
     },
     {
       heading: '9. Your Rights under GDPR',
@@ -360,11 +357,11 @@ export const privacyPolicy = {
 
         To exercise any of these rights, contact me at [${site.contactEmail}](mailto:${site.contactEmail}). I will respond within **30 days**.
         If you believe your rights have been violated, you have the right to lodge a complaint with your national data protection authority.
-      `
-    }
+      `,
+    },
   ],
-  backHome: 'Back to Home'
-};
+  backHome: 'Back to Home',
+}
 
 export const cookiePolicy = {
   title: 'Cookie Policy',
@@ -372,7 +369,7 @@ export const cookiePolicy = {
   sections: [
     {
       heading: '1. What Are Cookies?',
-      content: `Cookies are small text files stored on your device when you visit a website. They are widely used to make websites function correctly and to provide a secure, consistent user experience across sessions.`
+      content: `Cookies are small text files stored on your device when you visit a website. They are widely used to make websites function correctly and to provide a secure, consistent user experience across sessions.`,
     },
     {
       heading: '2. Cookies I Use',
@@ -381,14 +378,14 @@ export const cookiePolicy = {
         These cookies are essential to maintain your logged-in state securely. Without them, you would not be able to sign in or access your dashboard.
 
         > No cookies are set before you actively log in.
-      `
+      `,
     },
     {
       heading: '3. Local Storage',
       content: dedent`
         I use your browser's **Local Storage** solely to remember UI preferences, such as your selected Light or Dark mode.
         This data is stored only on your device and is **never transmitted** to my server or to any third party.
-      `
+      `,
     },
     {
       heading: '4. Cookies I Do Not Use',
@@ -402,14 +399,14 @@ export const cookiePolicy = {
         - Any other non-essential cookies
 
         No third-party cookies are set by this application.
-      `
+      `,
     },
     {
       heading: '5. Legal Basis and Consent',
       content: dedent`
         Strictly necessary cookies are **exempt from consent requirements** under the EU ePrivacy Directive and national implementations (such as the Italian Cookie Law), as they are technically indispensable for the service to function.
         Because I use no non-essential cookies, **no cookie consent banner is required**. This policy serves as the required prior disclosure of cookie usage.
-      `
+      `,
     },
     {
       heading: '6. Managing and Deleting Cookies',
@@ -419,12 +416,12 @@ export const cookiePolicy = {
         > Disabling session cookies will prevent you from logging in.
 
         Clearing Local Storage from your browser settings will reset any saved UI preferences.
-      `
+      `,
     },
     {
       heading: '7. Contact',
-      content: `For any questions about the use of cookies or this policy, contact me at [${site.contactEmail}](mailto:${site.contactEmail}).`
-    }
+      content: `For any questions about the use of cookies or this policy, contact me at [${site.contactEmail}](mailto:${site.contactEmail}).`,
+    },
   ],
-  backHome: 'Back to Home'
-};
+  backHome: 'Back to Home',
+}
