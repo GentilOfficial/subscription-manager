@@ -1,17 +1,12 @@
-"use client";
-
-import React from 'react';
+'use client'
 
 export default function GlassCard({ children, className = '', ...props }) {
   return (
     <div
-      className={`bg-app-surface/70 dark:bg-app-surface-dark/60 backdrop-blur-3xl border border-black/5 dark:border-white/5 rounded-[2.5rem] shadow-[0_20px_40px_rgb(0,0,0,0.03)] dark:shadow-[0_20px_40px_rgb(0,0,0,0.15)] shadow-[inset_0_1px_rgba(255,255,255,0.4)] dark:shadow-[inset_0_1px_rgba(255,255,255,0.05)] relative overflow-hidden group transition-all duration-500 ${className}`}
+      className={`bg-app-surface/75 dark:bg-app-surface-dark/65 backdrop-blur-xl border-[1.5px] border-slate-200/75 dark:border-white/12 rounded-[1.125rem] shadow-sm dark:shadow-black/10 relative overflow-hidden group transition-colors duration-200 ${className}`}
       {...props}
     >
-
-      <div className="relative z-10 h-full flex flex-col">
-        {children}
-      </div>
+      <div className="relative z-10 h-full flex flex-col">{children}</div>
     </div>
-  );
+  )
 }

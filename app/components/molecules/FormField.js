@@ -1,22 +1,22 @@
-import Input from '@/app/components/atoms/Input';
-import Label from '@/app/components/atoms/Label';
+import Input from '@/app/components/atoms/Input'
+import Label from '@/app/components/atoms/Label'
 
-export default function FormField({ 
-  label, 
-  error, 
-  className = '', 
+export default function FormField({
+  label,
+  error,
+  className = '',
   labelClassName = '',
   inputClassName = '',
-  ...inputProps 
+  ...inputProps
 }) {
   return (
-    <div className={`flex flex-col gap-2 ${className}`}>
-      {label && <Label className={`mb-1 ${labelClassName}`}>{label}</Label>}
-      <Input 
-        {...inputProps} 
-        className={`${error ? 'border-accent' : ''} ${inputClassName} ${inputProps.className || ''}`} 
+    <div className={`flex flex-col ${className}`}>
+      {label && <Label className={labelClassName}>{label}</Label>}
+      <Input
+        {...inputProps}
+        className={`${error ? 'border-accent' : ''} ${inputClassName} ${inputProps.className || ''}`}
       />
       {error && <span className="text-accent-dark dark:text-accent text-xs mt-1 font-semibold">{error}</span>}
     </div>
-  );
+  )
 }

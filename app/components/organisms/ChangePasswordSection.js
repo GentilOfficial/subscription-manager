@@ -1,22 +1,30 @@
-"use client";
+'use client'
 
-import { Check, Lock } from 'lucide-react';
-import { useMemo, useState } from 'react';
-import { useAuthStore } from '@/stores/auth';
-import { settings } from '@/app/config/content';
-import Button from '@/app/components/atoms/Button';
-import GlassCard from '@/app/components/atoms/GlassCard';
-import Input from '@/app/components/atoms/Input';
-import Label from '@/app/components/atoms/Label';
-import Spinner from '@/app/components/atoms/Spinner';
+import Button from '@/app/components/atoms/Button'
+import GlassCard from '@/app/components/atoms/GlassCard'
+import Input from '@/app/components/atoms/Input'
+import Label from '@/app/components/atoms/Label'
+import Spinner from '@/app/components/atoms/Spinner'
+import { settings } from '@/app/config/content'
+import { useAuthStore } from '@/stores/auth'
+import { Check, Lock } from 'lucide-react'
+import { useMemo, useState } from 'react'
+
+function CheckIcon({ fulfilled }) {
+  return (
+    <Check
+      className={`w-4 h-4 shrink-0 transition-colors ${fulfilled ? 'text-green-500' : 'text-slate-300 dark:text-white/20'}`}
+    />
+  )
+}
 
 export default function ChangePasswordSection() {
-  const { updatePassword } = useAuthStore();
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
+  const { updatePassword } = useAuthStore()
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [success, setSuccess] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
 
   // Password requirements validation
   const reqs = useMemo(() => {
@@ -25,67 +33,59 @@ export default function ChangePasswordSection() {
       uppercase: /[A-Z]/.test(newPassword),
       lowercase: /[a-z]/.test(newPassword),
       number: /[0-9]/.test(newPassword),
-      special: /[^A-Za-z0-9]/.test(newPassword)
-    };
-  }, [newPassword]);
+      special: /[^A-Za-z0-9]/.test(newPassword),
+    }
+  }, [newPassword])
 
-  const requirementsMet = Object.values(reqs).every(Boolean);
+  const requirementsMet = Object.values(reqs).every(Boolean)
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSuccess(false);
-    setErrorMsg('');
+    e.preventDefault()
+    setSuccess(false)
+    setErrorMsg('')
 
     if (!requirementsMet) {
-      setErrorMsg(settings.changePassword.errorRequirements);
-      return;
+      setErrorMsg(settings.changePassword.errorRequirements)
+      return
     }
 
     if (newPassword !== confirmPassword) {
-      setErrorMsg(settings.changePassword.errorMismatch);
-      return;
+      setErrorMsg(settings.changePassword.errorMismatch)
+      return
     }
 
-    setIsSubmitting(true);
+    setIsSubmitting(true)
     try {
-      await updatePassword(newPassword);
-      setSuccess(true);
-      setNewPassword('');
-      setConfirmPassword('');
-      setTimeout(() => setSuccess(false), 3000);
+      await updatePassword(newPassword)
+      setSuccess(true)
+      setNewPassword('')
+      setConfirmPassword('')
+      setTimeout(() => setSuccess(false), 3000)
     } catch (err) {
-      setErrorMsg(err.message || 'An error occurred.');
+      setErrorMsg(err.message || 'An error occurred.')
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
-
-  const CheckIcon = ({ fulfilled }) => (
-    <Check className={`w-4 h-4 shrink-0 transition-colors ${fulfilled ? 'text-green-500' : 'text-slate-300 dark:text-white/20'}`} />
-  );
+  }
 
   return (
-    <GlassCard className="mt-8 p-8 sm:p-10">
-      <div className="flex items-center gap-4 mb-6">
-        <div className="w-12 h-12 shrink-0 bg-app-text/5 dark:bg-white/5 rounded-full flex items-center justify-center text-app-text dark:text-app-text-dark">
-          <Lock className="w-6 h-6" />
+    <GlassCard className="p-5 sm:p-6">
+      <div className="flex items-center gap-3 mb-5">
+        <div className="w-10 h-10 shrink-0 bg-app-text/5 dark:bg-white/5 rounded-xl flex items-center justify-center text-app-text dark:text-app-text-dark">
+          <Lock className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-app-text dark:text-app-text-dark">
+          <h2 className="text-lg font-semibold tracking-tight text-app-text dark:text-app-text-dark">
             {settings.changePassword.title}
           </h2>
-          <p className="text-sm text-app-text-muted mt-1">
-            {settings.changePassword.description}
-          </p>
+          <p className="text-sm text-app-text-muted mt-1">{settings.changePassword.description}</p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <Label className="mb-3">
-              {settings.changePassword.newPasswordLabel}
-            </Label>
+            <Label className="mb-3">{settings.changePassword.newPasswordLabel}</Label>
             <Input
               type="password"
               variant="bgInput"
@@ -95,9 +95,7 @@ export default function ChangePasswordSection() {
             />
           </div>
           <div>
-            <Label className="mb-3">
-              {settings.changePassword.confirmPasswordLabel}
-            </Label>
+            <Label className="mb-3">{settings.changePassword.confirmPasswordLabel}</Label>
             <Input
               type="password"
               variant="bgInput"
@@ -108,8 +106,8 @@ export default function ChangePasswordSection() {
           </div>
         </div>
 
-        <div className="p-4 bg-app-bg dark:bg-black/20 rounded-2xl border border-slate-200/50 dark:border-white/5">
-          <ul className="text-sm text-app-text-muted space-y-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+        <div className="p-3 bg-app-bg dark:bg-black/20 rounded-xl border border-slate-200/50 dark:border-white/5">
+          <ul className="text-xs sm:text-sm text-app-text-muted space-y-1.5 grid grid-cols-1 sm:grid-cols-2 gap-x-4">
             <li className="flex items-center gap-2">
               <CheckIcon fulfilled={reqs.length} /> <span>{settings.changePassword.requirements.length}</span>
             </li>
@@ -129,24 +127,28 @@ export default function ChangePasswordSection() {
         </div>
 
         {errorMsg && (
-          <div className="px-5 py-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-2xl text-sm font-semibold text-red-600 dark:text-red-400 animate-in fade-in duration-300">
+          <div className="px-4 py-3 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 animate-in fade-in duration-300">
             {errorMsg}
           </div>
         )}
 
         {success && (
-          <div className="px-5 py-4 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 rounded-2xl text-sm font-semibold text-green-600 dark:text-green-400 animate-in fade-in duration-300">
+          <div className="px-4 py-3 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 rounded-xl text-sm font-semibold text-green-600 dark:text-green-400 animate-in fade-in duration-300">
             {settings.changePassword.successMsg}
           </div>
         )}
 
-        <div className="flex justify-end pt-5 border-t border-slate-200 dark:border-white/10">
-          <Button type="submit" disabled={isSubmitting || !newPassword || !confirmPassword || !requirementsMet} className="w-full sm:w-auto px-8 transition-all flex items-center justify-center gap-2">
+        <div className="flex justify-end pt-4 border-t border-slate-200 dark:border-white/10">
+          <Button
+            type="submit"
+            disabled={isSubmitting || !newPassword || !confirmPassword || !requirementsMet}
+            className="w-full sm:w-auto transition-all flex items-center justify-center gap-2"
+          >
             {isSubmitting && <Spinner size="sm" />}
             {isSubmitting ? settings.changePassword.updatingBtn : settings.changePassword.updateBtn}
           </Button>
         </div>
       </form>
     </GlassCard>
-  );
+  )
 }
